@@ -75,4 +75,40 @@ class Pet():
         else:
             self.message = txt_say_woke
     
+    def is_alive(self):
+        return self.food > 0 and self.fun > 0
+
+    def is_grown(self):
+        return self.days() >= WIN_DAYS
     
+    def mood(self):
+        """повертає частину назви картинки: happy, normal, sad, sleep, eat."""
+        if self.sleeping:
+            return 'sleep'
+        if self.just_ate:
+            return 'eat'
+        lowest = min(self.food, self.fun, self.energy)
+        if lowest < LOW_LEVEL:
+            return 'sad'
+        if lowest >= HIGH_LEVEL:
+            return 'happy'
+        return 'normal'
+    
+    def image_name(self):
+        return self.color + '_' + self.mood() + '.png'
+    
+    def say(self):
+        """Що написати під картинкою: спершу відповідь на дію, потім — найважливіше прохання."""
+        if self.message:
+            return self.message
+        if self.sleeping:
+            return txt_say_sleep
+        if self.food < LOW_LEVEL:
+            return txt_say_hungry
+        if self.fun < LOW_LEVEL:
+            return txt_say_bored
+        if self.energy < LOW_LEVEL:
+            return txt_say_sleepy
+        if self.mood() == 'happy':
+            return txt_say_happy
+        return txt_say_ok
