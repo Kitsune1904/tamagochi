@@ -19,5 +19,34 @@ class Pet():
         if value > MAX_VALUE:
             return MAX_VALUE
         return value
-
     
+    def days(self):
+        '''Рахуємо час життя'''
+        return self.ticks // TICKS_PER_DAY 
+
+    def stage(self):
+        """Повертає (назва віку, розмір картинки) для поточного дня."""
+        name, size = STAGES[0][1], STAGES[0][2]
+        for start_day, stage_name, stage_size in STAGES:
+            if self.days() >= start_day:
+                name, size = stage_name, stage_size
+        return name, size
+    
+    def tick(self):
+        '''керує щосекундними змінами'''
+        self.ticks += 1
+        self.just_ate = False
+        self.message = ''
+        if self.sleeping:
+            self.energy = self.limit(self.energy + SLEEP_ENERGY_GAIN)
+            self.food = self.limit(self.food - SLEEP_FOOD_LOSS)
+            if self.energy == MAX_VALUE:
+                self.sleeping = False
+                self.message = txt_say_woke
+        else:
+            self.food = self.limit(self.food - FOOD_LOSS)
+            self.fun = self.limit(self.fun - FUN_LOSS)
+            self.energy = self.limit(self.energy - ENERGY_LOSS)
+            if self.energy == 0:
+                self.sleeping = True
+                self.message = txt_say_fell_asleep
