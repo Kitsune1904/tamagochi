@@ -50,3 +50,29 @@ class Pet():
             if self.energy == 0:
                 self.sleeping = True
                 self.message = txt_say_fell_asleep
+
+    def feed(self):
+        if self.food > FULL_LIMIT:
+            self.message = txt_say_full
+        else:
+            self.food = self.limit(self.food + FEED_FOOD)
+            self.just_ate = True
+            self.message = txt_say_eat
+
+    def play(self):
+        if self.energy < MIN_ENERGY_TO_PLAY:
+            self.message = txt_say_tired
+        else:
+            self.fun = self.limit(self.fun + PLAY_FUN)
+            self.energy = self.limit(self.energy - PLAY_ENERGY_COST)
+            self.food = self.limit(self.food - PLAY_FOOD_COST)
+            self.message = txt_say_play
+
+    def toggle_sleep(self):
+        self.sleeping = not self.sleeping
+        if self.sleeping:
+            self.message = txt_say_sleep
+        else:
+            self.message = txt_say_woke
+    
+    
