@@ -13,6 +13,7 @@ class MainWin(QWidget):
     def __init__(self):
         super().__init__()
         self.set_appear()
+        self.initUI()
         self.show()
 
     def set_appear(self):
@@ -45,6 +46,24 @@ class MainWin(QWidget):
         self.color_buttons[0].setChecked(True)          
 
         self.btn_start = QPushButton(txt_start)
+
+        self.name_line = QHBoxLayout()
+        self.name_line.addWidget(self.text_name)
+        self.name_line.addWidget(self.line_name)
+
+        self.color_line = QHBoxLayout()
+        self.color_line.addWidget(self.text_color)
+        for btn in self.color_buttons:
+            self.color_line.addWidget(btn)
+
+        self.main_line = QVBoxLayout()
+        self.main_line.addWidget(self.text_hello, alignment=Qt.AlignCenter)
+        self.main_line.addWidget(self.egg, alignment=Qt.AlignCenter)
+        self.main_line.addWidget(self.text_rules)
+        self.main_line.addLayout(self.name_line)
+        self.main_line.addLayout(self.color_line)
+        self.main_line.addWidget(self.btn_start, alignment=Qt.AlignCenter)
+        self.setLayout(self.main_line)
 
 
 
